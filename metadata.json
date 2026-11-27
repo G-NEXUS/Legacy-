@@ -1,0 +1,6 @@
+{
+  "name": "Legacy | Books",
+  "description": "Discover books, school supplies, stationery, and office essentials on every topic you care about at Legacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

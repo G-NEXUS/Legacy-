@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Legacy | Books</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <style>
+:root {
+    --bg: #f6f1e8;
+    --surface: #fffdf8;
+    --surface-2: #eee7da;
+    --text: #241f1a;
+    --muted: #756d63;
+    --blue: #9b3d2f;
+    --blue-hover: #762b22;
+    --border: #ded5c8;
+    --radius: 10px;
+    --gutter: 20px;
+
+    /* Type scale (px): 12 small, 14 body, 16 subheading, 20 heading, 24 title, 32 display */
+    --fs-xs: 12px;
+    --fs-sm: 14px;
+    --fs-md: 16px;
+    --fs-lg: 20px;
+    --fs-xl: 24px;
+    --fs-2xl: 32px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+h1, h2, h3, .logo, .section-title, .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.02em;
+}
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); }
+h3 { font-size: var(--fs-md); }
+
+a { color: inherit; text-decoration: none; transition: 0.3s; }
+ul { list-style: none; }
+svg { width: 24px; height: 24px; flex: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+/* ---------- NAVBAR ---------- */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 12px 0;
+    background: rgba(255, 253, 248, 0.94);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 18px rgba(71, 45, 26, 0.06);
+    backdrop-filter: blur(12px);
+}
+
+.nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nav-left { display: flex; align-items: center; gap: 6px; }
+
+.material-symbols-outlined {
+    display: inline-block;
+    font-size: 21px;
+    line-height: 1;
+    vertical-align: middle;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: var(--fs-xl);
+    font-weight: 700;
+}
+
+.logo-mark { width: 24px; height: 24px; }
+
+.nav-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+
+.nav-links { display: none; align-items: center; gap: 20px; }
+.nav-links a:hover,
+.nav-category-toggle:hover { color: var(--blue); }
+.nav-category-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cart-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cart-pill:hover { background: var(--blue-hover); }
+
+/* Categories dropdown (desktop) */
+.dropdown { position: relative; }
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+    width: 380px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    padding: 7px 8px;
+    border-radius: 6px;
+    font-size: var(--fs-sm);
+}
+
+.dropdown-menu a:hover { background: var(--surface-2); }
+
+.toggle {
+    display: block;
+    margin-left: -6px;
+    padding: 8px 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.toggle.active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.toggle.active .bar:nth-child(2) { opacity: 0; }
+.toggle.active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- HERO + SEARCH ---------- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    padding: 40px 0;
+    margin-bottom: 30px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(155, 61, 47, 0.18), transparent 62%),
+        linear-gradient(135deg, #fffdf8 0%, #efe5d6 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero h1 { margin-bottom: 10px; font-size: var(--fs-2xl); }
+.hero p { color: #c9cad2; }
+
+.hero-search {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+.search-field { position: relative; flex: 1; min-width: 0; }
+
+.search-field input {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 44px 10px 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font: inherit;
+}
+
+/* Small screens: magnifier icon inside the input, no separate button */
+.search-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 100%;
+    border: none;
+    border-radius: 0 6px 6px 0;
+    background: transparent;
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.search-icon:hover { color: var(--blue-hover); }
+.hero-search .search-btn { display: none; }
+
+@media (min-width: 600px) {
+    .search-icon { display: none; }
+    .hero-search .search-btn { display: inline-block; }
+    .search-field input { padding-right: 12px; }
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 3px 8px rgba(36, 31, 26, 0.16); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-small { min-height: 32px; padding: 6px 12px; font-size: var(--fs-xs); }
+
+.btn-outline {
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    color: #fff;
+}
+
+.btn-outline:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+
+/* ---------- SECTION HEADER ---------- */
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 10px;
+    font-size: var(--fs-xl);
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--blue);
+}
+
+#category-filter {
+    max-width: 55%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+/* ---------- ROWS ---------- */
+.row { margin-top: 22px; }
+
+.row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.row-head h2 { font-size: var(--fs-md); font-weight: 700; }
+
+.row-head a {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.row-head a:hover { color: var(--blue); }
+.row-head a svg { width: 18px; height: 18px; }
+
+.scroller {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.scroller::-webkit-scrollbar { display: none; }
+
+/* Grid mode: category pages and search results */
+.scroller.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+.scroller.grid .card {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+}
+
+/* ---------- BOOK CARD ---------- */
+.card {
+    flex: 0 0 auto;
+    width: 34vw;
+    max-width: 140px;
+    min-width: 118px;
+    scroll-snap-align: start;
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px var(--blue);
+}
+
+.cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 5 / 7;
+    padding: 10px 9px;
+    color: #fff;
+    background: linear-gradient(160deg, #b25b43, #64251f);
+    overflow: hidden;
+}
+
+.cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover:not(.no-img) .cover-title,
+.cover:not(.no-img) .cover-author { display: none; }
+
+.cover-title {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cover-author {
+    margin-top: 4px;
+    font-size: var(--fs-xs);
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    padding: 3px 8px;
+    border-radius: var(--radius) 0 10px 0;
+    background: rgba(0, 0, 0, 0.6);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
+.card-title {
+    padding: 8px 8px 10px;
+    font-size: var(--fs-xs);
+    color: var(--text);
+    font-weight: 650;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px 10px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-price { color: var(--blue); font-weight: 800; white-space: nowrap; }
+
+/* Loading skeleton */
+.skeleton { pointer-events: none; }
+
+.skeleton .cover {
+    background: linear-gradient(110deg, #10172b 30%, #1a2a52 50%, #10172b 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s linear infinite;
+}
+
+.skeleton .card-title {
+    height: 14px;
+    margin: 12px 8px;
+    padding: 0;
+    border-radius: 4px;
+    background: var(--surface-2);
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.state {
+    grid-column: 1 / -1;
+    padding: 28px var(--gutter);
+    color: var(--muted);
+}
+
+.state .btn { margin-left: 8px; }
+
+/* ---------- BOOK DETAILS PAGE ---------- */
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 24px 0 18px;
+    color: var(--muted);
+}
+
+.back:hover { color: var(--blue); }
+.back svg { width: 18px; height: 18px; transform: rotate(180deg); }
+
+.detail {
+    display: grid;
+    gap: 28px;
+    margin-bottom: 50px;
+}
+
+.detail-cover {
+    position: relative;
+    justify-self: center;
+    width: min(220px, 60vw);
+    aspect-ratio: 5 / 7;
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, #b25b43, #64251f);
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.detail-cover .ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    font-size: var(--fs-md);
+    font-weight: 700;
+}
+
+.detail-info h1 { font-size: var(--fs-xl); line-height: 1.2; }
+.subtitle { margin-top: 4px; color: var(--muted); font-size: var(--fs-md); }
+.by { margin-top: 10px; color: #c9cad2; }
+
+.rating { margin-top: 8px; color: #fff; font-weight: 600; }
+.rating span { color: var(--muted); font-weight: 400; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.chip {
+    padding: 4px 12px;
+    border: 1px solid var(--blue);
+    border-radius: 16px;
+    font-size: var(--fs-xs);
+}
+
+.chip:hover { background: var(--blue); }
+
+.price { margin-top: 18px; font-size: var(--fs-xl); font-weight: 700; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 26px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.facts dt { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.04em; }
+.facts dd { margin-top: 2px; word-break: break-word; }
+
+.about { margin-top: 26px; }
+.about h2 { margin-bottom: 10px; font-size: var(--fs-lg); }
+.about p { color: var(--text); white-space: pre-line; font-size: var(--fs-md); line-height: 1.75; max-width: 70ch; }
+.card-description {
+    padding: 0 8px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+@media (min-width: 800px) {
+    .detail { grid-template-columns: 260px 1fr; gap: 40px; }
+    .detail-cover { justify-self: start; width: 260px; }
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    margin-top: auto;
+    padding: 60px 0 20px;
+    background: #2c211c;
+    color: #d7c8ba;
+    border-top: 1px solid #4a382f;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 { margin-bottom: 20px; color: #fff; }
+.footer-section li { margin-bottom: 10px; }
+.footer-section a:hover { color: var(--blue); }
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    text-align: center;
+    font-size: var(--fs-xs);
+}
+
+main { padding-bottom: 40px; }
+
+/* ---------- FLOATING HELP BUTTON ---------- */
+.fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.fab svg { width: 26px; height: 26px; }
+
+/* ---------- DRAWER (mobile menu) ---------- */
+.scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.scrim.open { opacity: 1; visibility: visible; }
+
+.drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: auto;
+    z-index: 1200;
+    width: min(300px, 82vw);
+    padding: 24px 22px;
+    overflow-y: auto;
+    background: var(--surface);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.28s ease, visibility 0.28s;
+}
+
+.drawer.open { transform: translateX(0); visibility: visible; }
+
+.drawer-title { margin: 22px 0 8px; color: var(--muted); font-size: var(--fs-xs); }
+.drawer-title:first-child { margin-top: 0; }
+.drawer li a,
+.drawer-category-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--fs-md);
+    text-align: left;
+    cursor: pointer;
+}
+.drawer-category-toggle .material-symbols-outlined:last-child { margin-left: auto; }
+.drawer-category-list { display: none; padding-left: 18px; }
+.drawer-category-list.open { display: block; }
+.drawer-category-list a { font-size: var(--fs-sm); }
+.drawer-contact { display: flex; gap: 10px; margin-top: auto; padding-top: 28px; }
+.drawer-contact a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-2);
+}
+.drawer-contact a:hover { color: var(--blue); border-color: var(--blue); }
+
+/* ---------- LARGER SCREENS ---------- */
+@media (min-width: 900px) {
+    .toggle { display: none; }
+    .nav-links { display: flex; }
+    .card { width: 140px; }
+    .scroller.grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .section-title { font-size: var(--fs-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- DETAILS: price, quantity, related ---------- */
+.author-link { color: var(--blue); }
+.author-link:hover { text-decoration: underline; }
+
+.chip-plain { border-color: var(--border); }
+.chip-plain:hover { background: transparent; }
+
+.price-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.price-row .price { margin-top: 0; }
+
+.stock {
+    padding: 3px 12px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, 0.2);
+    color: #8fb0ff;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.qty button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: var(--fs-lg);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.qty button:hover { background: var(--blue); color: #fff; }
+.qty span { min-width: 44px; text-align: center; font-weight: 700; }
+
+.total { margin-top: 10px; color: var(--muted); }
+.total strong { color: var(--text); }
+
+.related { margin-top: 10px; margin-bottom: 20px; }
+
+/* ---------- PAGES: forms, cart, checkout, account, admin, info ---------- */
+.page { padding-bottom: 20px; }
+.page .section-title { margin-top: 24px; }
+.page-narrow { max-width: 800px; margin: 0 auto; }
+.page-narrow p + p { margin-top: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-xs); }
+.accent { color: var(--blue); }
+.lead { margin: 20px 0; font-size: var(--fs-md); }
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.link { color: var(--blue); }
+.link:hover { text-decoration: underline; }
+.btn-full { width: 100%; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.text-center .btn-row { justify-content: center; }
+
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 7px 11px;
+    border: 1px solid var(--blue);
+    border-radius: 6px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-btn:hover { color: #fff; background: var(--blue-hover); border-color: var(--blue-hover); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(36, 31, 26, 0.16); }
+.link-btn:active { transform: translateY(0); box-shadow: none; }
+.link-btn:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.55); outline-offset: 2px; }
+
+.empty-state { padding: 80px 0; text-align: center; }
+
+.notice {
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.12);
+}
+
+.notice.error {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Forms */
+.form-container {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: var(--fs-sm); }
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #0d0d10;
+    color: #fff;
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { outline: none; border-color: var(--blue); }
+
+.form-group input:disabled { opacity: 0.6; }
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 46px; }
+.password-toggle { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 34px; height: 34px; transform: translateY(-50%); border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; }
+.password-toggle:hover { background: var(--surface-2); color: var(--blue); }
+.password-toggle .material-symbols-outlined { font-size: 21px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.panel {
+    margin-bottom: 20px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.panel h3 { margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+/* Cart */
+.cart-list { margin-top: 20px; border-top: 1px solid var(--border); }
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px 16px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-cover { display: block; width: 64px; }
+.cart-cover .cover { padding: 6px; border-radius: 6px; }
+.cart-cover .cover-title { font-size: 10px; }
+.cart-cover .cover-author { display: none; }
+.cart-title { font-weight: 600; }
+.cart-title:hover { color: var(--blue); }
+
+.cart-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.cart-sub { margin-left: auto; }
+
+@media (min-width: 700px) {
+    .cart-row { grid-template-columns: 72px 1fr auto; align-items: center; }
+    .cart-cover { width: 72px; }
+    .cart-actions { grid-column: auto; gap: 24px; }
+    .cart-sub { min-width: 90px; text-align: right; margin-left: 0; }
+}
+
+.summary {
+    max-width: 400px;
+    margin: 30px 0 0 auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; }
+
+.summary-total {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--blue);
+    font-size: var(--fs-lg);
+    font-weight: 700;
+}
+
+/* Checkout */
+.checkout-grid { display: grid; gap: 30px; margin-top: 20px; }
+@media (min-width: 850px) { .checkout-grid { grid-template-columns: 2fr 1fr; align-items: start; } }
+.order-summary-item { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: var(--fs-sm); }
+.order-summary-item.summary-total { margin-bottom: 0; }
+
+.success { padding: 60px 0; }
+.success-mark {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    font-size: 40px;
+}
+
+/* Account + admin */
+.dash-grid { display: grid; gap: 24px; margin-top: 20px; }
+@media (min-width: 800px) { .dash-grid { grid-template-columns: 240px 1fr; align-items: start; } }
+
+.sidebar {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+@media (min-width: 800px) { .sidebar { flex-direction: column; padding: 16px; } }
+
+.side-link {
+    padding: 11px 14px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.side-link:hover { background: var(--surface-2); color: var(--text); }
+.side-link.active { background: var(--blue); color: #fff; }
+
+.order-card {
+    margin-bottom: 18px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.order-header { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.order-lines { margin-bottom: 12px; color: var(--text); list-style: disc inside; }
+.order-lines li { margin: 5px 0; font-weight: 600; }
+.order-foot { display: flex; justify-content: space-between; align-items: center; }
+.status-badge { align-self: flex-start; padding: 4px 12px; border-radius: 20px; background: rgba(37, 99, 235, 0.25); font-size: var(--fs-xs); }
+
+.profile-grid { display: grid; gap: 20px; margin-top: 20px; }
+@media (min-width: 800px) { .profile-grid { grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr); align-items: start; } }
+.account-panel { height: fit-content; }
+.account-details { margin: 0 0 22px; }
+.account-details div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.account-details div:last-child { border-bottom: 0; }
+.account-details dt { color: var(--muted); }
+.account-details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.stat-card { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-align: center; }
+.stat-val { margin-top: 4px; color: var(--blue); font-size: var(--fs-xl); font-weight: 700; }
+
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.report-list { display: grid; gap: 8px; }
+.report-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.report-row:last-child { border-bottom: 0; }
+
+.table-wrap { margin-top: 20px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.admin-thumb { display: block; width: 44px; height: 56px; border-radius: 5px; object-fit: cover; background: var(--surface-2); }
+th, td { padding: 13px 15px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.modal .form-container { width: 100%; max-height: 92vh; margin: 0; overflow-y: auto; }
+
+/* Info pages */
+.faq-item { margin-bottom: 14px; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.faq-question { margin-bottom: 8px; color: var(--blue); font-size: var(--fs-md); font-weight: 700; }
+.legal hr { margin: 40px 0; border: 0; border-top: 1px solid var(--border); }
+.legal section { scroll-margin-top: 90px; }
+.auth-links { display: contents; }
+
+/* Authentication overlays keep the home page visible underneath. */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1800;
+    display: grid;
+    place-items: start center;
+    padding: clamp(76px, 10vh, 120px) 16px 32px;
+    overflow-y: auto;
+    background: rgba(36, 31, 26, 0.28);
+    backdrop-filter: blur(14px) saturate(0.85);
+}
+.auth-card {
+    position: relative;
+    width: min(100%, 480px);
+    margin: 0;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    border-radius: 18px;
+    background: rgba(255, 253, 248, 0.91);
+    box-shadow: 0 24px 80px rgba(52, 33, 20, 0.28);
+    animation: authDrop 0.22s ease-out both;
+}
+.auth-card .section-title { margin: 0 auto 18px; width: fit-content; }
+.auth-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1;
+}
+.auth-close:hover { background: var(--blue); color: #fff; }
+.auth-card .form-container { width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; }
+@keyframes authDrop { from { opacity: 0; transform: translateY(-14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .auth-card { animation: none; } }
+
+@media (min-width: 800px) {
+    .detail-info h1 { font-size: var(--fs-2xl); }
+}
+
+/* iPhones zoom into fields smaller than 16px, so fields use 16px on small screens */
+@media (max-width: 600px) {
+    input, select, textarea,
+    .search-field input,
+    .form-group input,
+    .form-group textarea,
+    .form-group select,
+    #category-filter { font-size: var(--fs-md); }
+}
+
+[hidden] { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <!-- The navbar, drawer, footer and help button are added by the script below -->
+
+    <header class="hero" id="hero">
+        <div class="container">
+            <h1>Legacy</h1>
+            <p>Discover books on every topic you care about.</p>
+            <form class="hero-search" id="hero-search" data-form="search" role="search">
+                <div class="search-field">
+                    <input type="search" id="search" name="q" placeholder="Search books / authors" aria-label="Search books" autocomplete="off">
+                    <button class="search-icon" type="submit" aria-label="Search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+                <button class="btn search-btn" type="submit">Search</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container" id="home-view">
+        <div class="section-head" id="categories">
+            <h2 class="section-title" id="section-title">Our Books</h2>
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+            </select>
+        </div>
+
+        <div id="rows"></div>
+    </main>
+
+    <main class="container" id="book-view" hidden>
+        <a href="#/" class="back" id="back">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to books
+        </a>
+
+        <div id="book"></div>
+    </main>
+
+    <main class="container" id="page-view" hidden></main>
+
+    <script>
+// Legacy common JavaScript: shared by the home and book views
+
+// ---------- BOOK TOPICS (what the books are about) ----------
+const TOPICS = [
+    { name: "Fiction", q: "Fiction" },
+    { name: "Science", q: "Science" },
+    { name: "History", q: "History" },
+    { name: "Technology", q: "Technology" },
+    { name: "Business", q: "Business" },
+    { name: "Self-Help", q: "Self-Help" },
+    { name: "Biography", q: "Biography" },
+    { name: "Religion", q: "Religion" },
+    { name: "Romance", q: "Romance" },
+    { name: "Mystery & Thriller", q: "Mystery & Thriller" },
+    { name: "Health & Fitness", q: "Health & Fitness" },
+    { name: "Kids", q: "Kids" },
+    { name: "Back to School", q: "Back to School" },
+    { name: "Stationery", q: "Stationery" },
+    { name: "Office Furniture", q: "Office Furniture" }
+];
+
+const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function escapeHTML(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---------- STORAGE (localStorage, with an in-memory fallback) ----------
+// Some previews block localStorage. The site still works there, it just forgets everything on reload.
+const memory = {};
+const store = {
+    get(key, fallback) {
+        try {
+            const v = localStorage.getItem(key);
+            if (v !== null) return JSON.parse(v);
+        } catch (e) { /* blocked or unreadable: use memory */ }
+        return key in memory ? JSON.parse(memory[key]) : fallback;
+    },
+    set(key, value) {
+        const text = JSON.stringify(value);
+        memory[key] = text;
+        try { localStorage.setItem(key, text); } catch (e) { /* storage full or blocked */ }
+    },
+    remove(key) {
+        delete memory[key];
+        try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+};
+
+// ---------- BOOK LIST (hardcoded) ----------
+// Each book: [title, author, first published, ISBN-13, short description]
+// Covers load from Open Library by ISBN. Add a 7th value (a URL or file path) to use your own cover.
+const BOOKS = {
+    "Fiction": [
+        ["To Kill a Mockingbird", "Harper Lee", 1960, "9780061120084", "A young girl in the American South watches her lawyer father defend a Black man falsely accused of a crime."],
+        ["1984", "George Orwell", 1949, "9780451524935", "In a world of constant surveillance, one man begins to question the Party and its control over truth."],
+        ["The Great Gatsby", "F. Scott Fitzgerald", 1925, "9780743273565", "A mysterious millionaire’s pursuit of a lost love exposes the hollow side of the American Dream."],
+        ["Pride and Prejudice", "Jane Austen", 1813, "9780141439518", "Elizabeth Bennet and Mr. Darcy must overcome pride and first impressions in Regency England."],
+        ["The Alchemist", "Paulo Coelho", 1988, "9780062315007", "A shepherd boy travels from Spain to Egypt in search of treasure and finds his purpose along the way."],
+        ["Things Fall Apart", "Chinua Achebe", 1958, "9780385474542", "A proud Igbo leader’s life unravels as colonial rule and Christianity arrive in his Nigerian village."]
+    ],
+    "Science": [
+        ["A Brief History of Time", "Stephen Hawking", 1988, "9780553380163", "A clear tour of black holes, the Big Bang and the nature of time for general readers."],
+        ["Cosmos", "Carl Sagan", 1980, "9780345539434", "A sweeping journey through the universe and humanity’s long effort to understand it."],
+        ["The Selfish Gene", "Richard Dawkins", 1976, "9780198788607", "Evolution seen from the gene’s point of view, and how it shapes behavior and culture."],
+        ["Astrophysics for People in a Hurry", "Neil deGrasse Tyson", 2017, "9780393609394", "Big questions about the cosmos, explained in short chapters you can read in a sitting."],
+        ["The Gene", "Siddhartha Mukherjee", 2016, "9781476733524", "The story of the gene, from Mendel’s peas to modern genetic medicine."],
+        ["Silent Spring", "Rachel Carson", 1962, "9780618249060", "The landmark book that exposed the dangers of pesticides and launched the environmental movement."]
+    ],
+    "History": [
+        ["Sapiens", "Yuval Noah Harari", 2011, "9780062316110", "A short history of humankind, from early foragers to the modern age of science and technology."],
+        ["Guns, Germs, and Steel", "Jared Diamond", 1997, "9780393354324", "Why some societies came to dominate others: geography, farming and disease over 13,000 years."],
+        ["The Diary of a Young Girl", "Anne Frank", 1947, "9780553296983", "A teenager’s diary written while hiding with her family in Amsterdam during World War II."],
+        ["A People’s History of the United States", "Howard Zinn", 1980, "9780062397348", "American history told from the perspective of workers, women and marginalized groups."],
+        ["Homo Deus", "Yuval Noah Harari", 2015, "9780062464316", "A look at where humanity may be heading as technology reshapes life, work and belief."],
+        ["SPQR", "Mary Beard", 2015, "9781631492228", "A fresh history of ancient Rome, from its legendary beginnings to the height of empire."]
+    ],
+    "Technology": [
+        ["Clean Code", "Robert C. Martin", 2008, "9780132350884", "A handbook of practical habits for writing code that is readable and easy to maintain."],
+        ["The Pragmatic Programmer", "Andrew Hunt & David Thomas", 1999, "9780135957059", "Timeless advice on craft, tools and mindset for working programmers."],
+        ["Eloquent JavaScript", "Marijn Haverbeke", 2011, "9781593279509", "A modern introduction to JavaScript and programming, with exercises and projects."],
+        ["JavaScript: The Good Parts", "Douglas Crockford", 2008, "9780596517748", "A focused guide to the best features of JavaScript and how to avoid the bad ones."],
+        ["Introduction to Algorithms", "Thomas H. Cormen et al.", 1990, "9780262033848", "The standard university reference on algorithms and data structures."],
+        ["The Phoenix Project", "Gene Kim, Kevin Behr & George Spafford", 2013, "9781942788294", "A novel about rescuing a failing IT project with DevOps principles."]
+    ],
+    "Business": [
+        ["Rich Dad Poor Dad", "Robert T. Kiyosaki", 1997, "9781612680194", "Two views of money, and how to make assets, not just income, work for you."],
+        ["Zero to One", "Peter Thiel", 2014, "9780804139298", "Notes on building companies that create something new instead of copying what exists."],
+        ["The Lean Startup", "Eric Ries", 2011, "9780307887894", "A method for launching products faster by testing ideas with real customers."],
+        ["Good to Great", "Jim Collins", 2001, "9780066620992", "Research into why some companies make a lasting leap in performance and others don’t."],
+        ["Think and Grow Rich", "Napoleon Hill", 1937, "9781585424337", "A classic on mindset, persistence and the habits behind financial success."],
+        ["The Psychology of Money", "Morgan Housel", 2020, "9780857197689", "Short stories about how behavior, more than knowledge, drives financial outcomes."]
+    ],
+    "Self-Help": [
+        ["Atomic Habits", "James Clear", 2018, "9780735211292", "A practical system for building good habits and breaking bad ones through small changes."],
+        ["The 7 Habits of Highly Effective People", "Stephen R. Covey", 1989, "9781982137274", "Seven principles for personal effectiveness, built on character and priorities."],
+        ["How to Win Friends and Influence People", "Dale Carnegie", 1936, "9780671027032", "Timeless advice on getting along with people and building real influence."],
+        ["Mindset", "Carol S. Dweck", 2006, "9780345472328", "How believing that abilities can grow changes the way we learn and succeed."],
+        ["Deep Work", "Cal Newport", 2016, "9781455586691", "Why focused, distraction-free work is a rare skill and how to build it."],
+        ["The Power of Now", "Eckhart Tolle", 1997, "9781577314806", "A guide to living in the present moment and freeing yourself from constant worry."]
+    ],
+    "Biography": [
+        ["Long Walk to Freedom", "Nelson Mandela", 1994, "9780316548182", "Mandela’s own story, from a village childhood to prison to the presidency of South Africa."],
+        ["Steve Jobs", "Walter Isaacson", 2011, "9781451648539", "The life and work of Apple’s co-founder, based on dozens of interviews."],
+        ["Becoming", "Michelle Obama", 2018, "9781524763138", "A memoir of her childhood in Chicago, her career and her years as First Lady."],
+        ["Born a Crime", "Trevor Noah", 2016, "9780399588198", "Stories from growing up in apartheid-era South Africa, told with humor and heart."],
+        ["Educated", "Tara Westover", 2018, "9780399590528", "A memoir of a girl raised off the grid who taught herself enough to reach university."],
+        ["Elon Musk", "Ashlee Vance", 2015, "9780062301239", "A biography of the entrepreneur behind Tesla and SpaceX."]
+    ],
+    "Religion": [
+        ["The Case for Christ", "Lee Strobel", 1998, "9780310345862", "A former journalist investigates the evidence for the claims of Christianity."],
+        ["Mere Christianity", "C. S. Lewis", 1952, "9780060652920", "Lewis explains the core beliefs of the Christian faith in plain language."],
+        ["The Purpose Driven Life", "Rick Warren", 2002, "9780310337508", "A 40-day devotional on finding meaning and purpose through faith."],
+        ["The Prophet", "Kahlil Gibran", 1923, "9780394404288", "Poetic essays on love, work, joy and sorrow, spoken by a wise traveler."],
+        ["A History of God", "Karen Armstrong", 1993, "9780345384560", "How Judaism, Christianity and Islam have understood God over four thousand years."],
+        ["The Screwtape Letters", "C. S. Lewis", 1942, "9780060652883", "A senior devil’s letters to his nephew reveal the everyday tactics of temptation."]
+    ],
+    "Romance": [
+        ["Outlander", "Diana Gabaldon", 1991, "9780440212560", "A nurse is swept from 1945 to 18th-century Scotland and into an unexpected love."],
+        ["Me Before You", "Jojo Moyes", 2012, "9780143124542", "A young woman takes a caregiving job and changes both her life and his."],
+        ["The Notebook", "Nicholas Sparks", 1996, "9781455582877", "An enduring love story that spans a lifetime."],
+        ["It Ends with Us", "Colleen Hoover", 2016, "9781501110368", "A story of love, hard choices and finding the strength to start over."],
+        ["Jane Eyre", "Charlotte Brontë", 1847, "9780141441146", "An orphaned governess finds love and independence, and a dark secret at Thornfield Hall."],
+        ["The Hating Game", "Sally Thorne", 2016, "9780062439598", "Two rival coworkers trade barbs, and then something else, in this romantic comedy."]
+    ],
+    "Mystery & Thriller": [
+        ["The Girl with the Dragon Tattoo", "Stieg Larsson", 2005, "9780307454546", "A journalist and a hacker dig into a decades-old disappearance in a powerful Swedish family."],
+        ["Gone Girl", "Gillian Flynn", 2012, "9780307588371", "On their anniversary, a wife vanishes and her husband becomes the prime suspect."],
+        ["And Then There Were None", "Agatha Christie", 1939, "9780062073488", "Ten strangers on an island are killed off one by one."],
+        ["The Da Vinci Code", "Dan Brown", 2003, "9780307474278", "A murder at the Louvre sets off a race through art, history and secret societies."],
+        ["The Silent Patient", "Alex Michaelides", 2019, "9781250301697", "A woman stops speaking after a shocking crime, and her therapist is determined to find out why."],
+        ["Murder on the Orient Express", "Agatha Christie", 1934, "9780062693662", "Detective Hercule Poirot investigates a murder aboard a snowbound train."]
+    ],
+    "Health & Fitness": [
+        ["Why We Sleep", "Matthew Walker", 2017, "9781501144318", "The science of sleep and why good rest matters for health, memory and mood."],
+        ["The Body Keeps the Score", "Bessel van der Kolk", 2014, "9780143127741", "How trauma affects the body and brain, and the paths to recovery."],
+        ["Can’t Hurt Me", "David Goggins", 2018, "9781544507873", "A former Navy SEAL’s story of building mental toughness."],
+        ["Born to Run", "Christopher McDougall", 2009, "9780307279187", "A hidden tribe of ultra-runners and the case for how humans are built to run."],
+        ["How Not to Die", "Michael Greger", 2015, "9781250066114", "Evidence-based advice on how diet can prevent and reverse common diseases."],
+        ["Outlive", "Peter Attia", 2023, "9780593236598", "A guide to living longer and better through exercise, nutrition and sleep."]
+    ],
+    "Kids": [
+        ["Charlotte's Web", "E. B. White", 1952, "9780064400558", "A gentle story of friendship between a pig named Wilbur and a thoughtful spider named Charlotte."],
+        ["The Very Hungry Caterpillar", "Eric Carle", 1969, "9780399226908", "A colorful counting adventure following a caterpillar through a week of delicious discoveries."],
+        ["Matilda", "Roald Dahl", 1988, "9780142410370", "A brilliant young reader discovers courage, friendship and a surprising gift."],
+        ["Where the Wild Things Are", "Maurice Sendak", 1963, "9780060254926", "Max sails to an island of wild creatures and finds his way home again."],
+        ["The Gruffalo", "Julia Donaldson", 1999, "9780142403877", "A clever mouse invents a monster to outsmart the animals in the deep dark wood."]
+    ],
+    "Back to School": [
+        ["Scientific Calculator", "Legacy Learning", 2026, "9780000000031", "A reliable calculator for school arithmetic, algebra, trigonometry and science work."],
+        ["Hardcover Study Book", "Legacy Press", 2026, "9780000000032", "A durable hardcover notebook for lessons, revision notes and classroom work."],
+        ["Mathematical Set", "Legacy Learning", 2026, "9780000000033", "A complete geometry set with ruler, compass, protractor and set squares."],
+        ["Drawing Set", "Legacy Arts", 2026, "9780000000034", "Pencils, eraser, sharpener and essential tools for school drawing projects."],
+        ["School Pen Pack", "Legacy Stationery", 2026, "9780000000035", "Smooth blue and black pens for everyday writing, homework and exams."],
+        ["Student Backpack", "Legacy Learning", 2026, "9780000000036", "A practical school bag with room for books, stationery and a lunch box."]
+    ],
+    "Stationery": [
+        ["Plain Paper Pack", "Legacy Stationery", 2026, "9780000000011", "Smooth plain paper for printing, writing, crafts and classroom projects."],
+        ["The Writer's Notebook", "Legacy Stationery", 2026, "9780000000012", "A durable notebook made for drafts, sketches, lists and creative thinking."],
+        ["Drawing Board", "Legacy Arts", 2026, "9780000000013", "A firm portable drawing board for technical drawing, sketches and art practice."],
+        ["Classic Desk Set", "Legacy Stationery", 2026, "9780000000014", "A practical collection of notebooks, bookmarks and writing tools for your desk."]
+    ],
+    "Office Furniture": [
+        ["Ergonomic Office Chair", "Legacy Office", 2026, "9780000000021", "A supportive adjustable chair designed for comfortable focused work."],
+        ["Office Table", "Legacy Office", 2026, "9780000000022", "A sturdy work table with a clean surface for computers, paperwork and meetings."],
+        ["Filing Cabinet", "Legacy Office", 2026, "9780000000023", "Organize documents and supplies with a compact office filing cabinet."],
+        ["Office Bookshelf", "Legacy Office", 2026, "9780000000024", "Open shelving for office books, files, reference materials and décor."]
+    ]
+};
+
+// Sample store prices. Change CURRENCY to your own (e.g. "ZMW"), or give a book its own price
+// by adding a 6th value to its line in BOOKS: ["Title", "Author", 2020, "ISBN", "Description", 18.5]
+const CURRENCY = "K";
+const PRICE_POINTS = [9.99, 11.99, 12.99, 14.99, 15.99, 17.99, 19.99, 24.99];
+
+function formatMoney(n) {
+    const value = Number(n) || 0;
+    return CURRENCY + value.toFixed(2);
+}
+
+function coverURL(isbn, big) {
+    // default=false makes a missing cover fail cleanly, so the blue default cover shows instead
+    return "https://covers.openlibrary.org/b/isbn/" + isbn + (big ? "-L" : "-M") + ".jpg?default=false";
+}
+
+const LIB_KEY = "legacy-books-v2";
+
+// One place that builds a book object: used for the starter list and for books added on the admin page.
+function makeBook(o) {
+    const isbn = String(o.isbn || "").replace(/[^0-9Xx]/g, "");
+    const priceValue = Number(o.price) || PRICE_POINTS[(parseInt(isbn.slice(-4), 10) || 0) % PRICE_POINTS.length];
+    return {
+        id: o.id || isbn || "b" + Date.now(),
+        title: o.title,
+        subtitle: "",
+        authors: [o.author],
+        year: String(o.year || ""),
+        isbn,
+        description: o.description || "",
+        topic: o.topic,
+        categories: [o.topic],
+        language: "en",
+        rating: 0,
+        ratingsCount: 0,
+        priceValue,
+        price: formatMoney(priceValue),
+        buyLink: "",
+        cover: o.cover || (isbn ? coverURL(isbn, false) : ""),
+        bigCover: o.cover || (isbn ? coverURL(isbn, true) : ""),
+    };
+}
+
+function seedLibrary() {
+    const list = [];
+    Object.keys(BOOKS).forEach((topic) => {
+        BOOKS[topic].forEach(([title, author, year, isbn, description, price, cover]) => {
+            list.push(makeBook({ title, author, year, isbn, description, price, cover, topic }));
+        });
+    });
+    return list;
+}
+
+// The book list lives in localStorage once the admin changes it.
+// To go back to the starter list, run localStorage.removeItem("legacy-books-v1") in the console.
+let LIBRARY = (function () {
+    const saved = store.get(LIB_KEY, null);
+    if (Array.isArray(saved) && saved.length) {
+        return saved.map((b) => Object.assign({}, b, { price: formatMoney(b.priceValue) }));
+    }
+    return seedLibrary();
+})();
+
+function saveLibrary() {
+    store.set(LIB_KEY, LIBRARY);
+}
+
+// A topic name returns that topic's books; any other text searches title, author, topic and description.
+async function fetchBooks(q, opts = {}) {
+    const max = opts.max || 12;
+    const topic = TOPICS.find((t) => t.name === q);
+    let list;
+    if (topic) {
+        list = LIBRARY.filter((b) => b.topic === topic.name);
+    } else {
+        const s = q.toLowerCase().trim();
+        list = LIBRARY.filter((b) => [b.title, b.authors[0], b.topic, b.description].join(" ").toLowerCase().includes(s));
+    }
+    return list.slice(0, max);
+}
+
+async function fetchBook(id) {
+    const b = LIBRARY.find((x) => x.id === id);
+    if (!b) throw new Error("Book not found");
+    return Object.assign({}, b, { cover: b.bigCover });
+}
+
+// ---------- BOOK CARD ----------
+function cardHTML(b) {
+    const title = escapeHTML(b.title);
+    const author = escapeHTML(b.authors[0] || "");
+    return `
+        <a href="#/book/${encodeURIComponent(b.id)}" class="card" title="${title}">
+            <div class="cover${b.cover ? "" : " no-img"}">
+                ${b.cover ? `<img src="${escapeHTML(b.cover)}" alt="Cover of ${title}" loading="lazy">` : ""}
+                <span class="cover-title">${title}</span>
+                <span class="cover-author">${author}</span>
+            </div>
+            <p class="card-title">${title}</p>
+            <div class="card-meta"><span>${author}</span><strong class="card-price">${escapeHTML(b.price)}</strong></div>
+        </a>`;
+}
+
+function skeletonCards(n) {
+    return Array.from({ length: n }, () =>
+        '<div class="card skeleton"><div class="cover"></div><p class="card-title"></p></div>').join("");
+}
+
+// A cover that fails to load (or comes back as a blank pixel) falls back to the default blue cover.
+function coverFailed(img) {
+    const p = img.parentElement;
+    if (!p) return;
+    if (p.classList.contains("cover")) p.classList.add("no-img");
+    else if (p.classList.contains("detail-cover")) {
+        p.insertAdjacentHTML("beforeend", `<span class="ph">${escapeHTML(img.alt.replace("Cover of ", ""))}</span>`);
+    }
+    img.remove();
+}
+
+document.addEventListener("error", (e) => {
+    if (e.target && e.target.tagName === "IMG") coverFailed(e.target);
+}, true);
+
+document.addEventListener("load", (e) => {
+    if (e.target && e.target.tagName === "IMG" && e.target.naturalWidth <= 1) coverFailed(e.target);
+}, true);
+
+// ---------- CART ----------
+function getCart() {
+    return store.get("legacy-cart", []);
+}
+
+function saveCart(cart) {
+    store.set("legacy-cart", cart);
+    updateCartCount();
+}
+
+function addToCart(book, qty = 1) {
+    const cart = getCart();
+    const item = cart.find((b) => b.id === book.id);
+    if (item) item.qty = Math.min(10, (item.qty || 1) + qty);
+    else cart.push({ id: book.id, qty });
+    saveCart(cart);
+}
+
+// Cart lines joined with the current book data (books deleted by the admin drop out)
+function cartItems() {
+    return getCart()
+        .map((i) => ({ qty: i.qty || 1, book: LIBRARY.find((b) => b.id === i.id) }))
+        .filter((i) => i.book);
+}
+
+function cartTotal(items) {
+    return items.reduce((t, i) => t + i.book.priceValue * i.qty, 0);
+}
+
+function updateCartCount() {
+    const el = document.getElementById("cart-count");
+    if (el) {
+        const count = cartItems().reduce((n, i) => n + i.qty, 0);
+        el.textContent = count;
+        const cart = el.closest(".cart-pill");
+        if (cart) cart.setAttribute("aria-label", `Shopping cart, ${count} item${count === 1 ? "" : "s"}`);
+    }
+}
+
+// ---------- ACCOUNTS (demo only: kept in this browser, not a real login system) ----------
+const USERS_KEY = "legacy-users";
+const SESSION_KEY = "legacy-session";
+
+function currentUser() {
+    return store.get(SESSION_KEY, null);
+}
+
+async function hashPassword(email, password) {
+    const text = "legacy-demo:" + email + ":" + password;
+    if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, "0")).join("");
+    }
+    let h = 5381;
+    for (const ch of text) h = ((h << 5) + h + ch.charCodeAt(0)) | 0;
+    return "x" + h;
+}
+
+// A demo admin account so the admin pages can be opened: admin@legacy.com / admin123
+async function ensureAdmin() {
+    const users = store.get(USERS_KEY, []);
+    if (!users.some((u) => u.isAdmin)) {
+        users.push({ name: "Admin", email: "admin@legacy.com", passHash: await hashPassword("admin@legacy.com", "admin123"), isAdmin: true });
+    }
+    if (!users.some((u) => u.email === "reader@legacy.com")) {
+        users.push({ name: "Test Reader", email: "reader@legacy.com", passHash: await hashPassword("reader@legacy.com", "reader123"), isAdmin: false });
+    }
+    store.set(USERS_KEY, users);
+}
+
+function logout() {
+    store.remove(SESSION_KEY);
+    updateAuthLinks();
+    go("#/");
+}
+
+function updateAuthLinks() {
+    const u = currentUser();
+    const links = u
+        ? [["#/profile", "Profile"]].concat(u.isAdmin ? [["#/admin", "Admin"]] : [])
+        : [["#/login", "Login"], ["#/register", "Register"]];
+
+    const a = (l) => `<a href="${l[0]}"${l[2] ? " data-logout" : ""}>${l[1]}</a>`;
+    const desk = document.getElementById("auth-links");
+    const side = document.getElementById("drawer-auth");
+    if (desk) desk.innerHTML = links.map(a).join("");
+    if (side) side.innerHTML = links.map((l) => "<li>" + a(l) + "</li>").join("") + '<li><a href="#/cart">Cart</a></li>';
+}
+
+document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-logout]");
+    if (el) {
+        e.preventDefault();
+        logout();
+    }
+});
+
+// ---------- SITE CHROME: navbar, drawer, footer, help button ----------
+function topicLinks() {
+    return TOPICS.map((t) => `<a href="#/category/${encodeURIComponent(t.name)}">${escapeHTML(t.name)}</a>`).join("");
+}
+
+function renderChrome() {
+    const header = `
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+        <div class="container">
+            <div class="nav-left">
+                <a href="#/" class="logo" aria-label="Legacy home">
+                    <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M5 4h9a3 3 0 0 1 3 3v21a3 3 0 0 0-3-3H5z" fill="#2563eb"/>
+                        <path d="M27 4h-9a3 3 0 0 0-3 3v21a3 3 0 0 1 3-3h9z" fill="#2563eb" fill-opacity="0.55"/>
+                    </svg>
+                    <span>Legacy</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#/">Books</a>
+                    <div class="dropdown">
+                        <button class="nav-category-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">category</span> Categories
+                        </button>
+                        <div class="dropdown-menu">${topicLinks()}</div>
+                    </div>
+                    <span class="auth-links" id="auth-links"></span>
+                </div>
+                <a href="#/cart" class="cart-pill" aria-label="Shopping cart, 0 items"><span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span> <span id="cart-count" aria-live="polite">0</span></a>
+                <button class="toggle" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+                    <span class="material-symbols-outlined menu-icon" aria-hidden="true">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+        <p class="drawer-title">Account</p>
+        <ul id="drawer-auth"></ul>
+        <p class="drawer-title">Shop</p>
+        <ul>
+            <li><a href="#/"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Books</a></li>
+        </ul>
+        <p class="drawer-title">Categories</p>
+        <button class="drawer-category-toggle" type="button" aria-expanded="false" aria-controls="drawer-category-list">
+            <span class="material-symbols-outlined" aria-hidden="true">category</span> Browse categories
+            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+        </button>
+        <ul class="drawer-category-list" id="drawer-category-list">${TOPICS.map((t) => `<li><a href="#/category/${encodeURIComponent(t.name)}">${escapeHTML(t.name)}</a></li>`).join("")}</ul>
+        <p class="drawer-title">Contact</p>
+        <div class="drawer-contact" aria-label="Contact Legacy">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><span class="material-symbols-outlined" aria-hidden="true">public</span></a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="material-symbols-outlined" aria-hidden="true">chat</span></a>
+            <a href="mailto:hello@legacy.example" aria-label="Email Legacy"><span class="material-symbols-outlined" aria-hidden="true">mail</span></a>
+        </div>
+    </aside>`;
+
+    const footer = `
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Legacy</h3>
+                    <p>Books on every topic, all in one place.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#/">Home</a></li>
+                        <li><a href="#/about">About Us</a></li>
+                        <li><a href="#/contact">Contact</a></li>
+                        <li><a href="#/faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#/legal/privacy">Privacy Policy</a></li>
+                        <li><a href="#/legal/terms">Terms of Service</a></li>
+                        <li><a href="#/legal/returns">Returns Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 Legacy. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <a href="#/contact" class="fab" aria-label="Help and support">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15" cy="10.5" r="1.1" fill="currentColor"/></svg>
+    </a>`;
+
+    document.body.insertAdjacentHTML("afterbegin", header);
+    document.body.insertAdjacentHTML("beforeend", footer);
+
+    const toggle = document.querySelector(".toggle");
+    const drawer = document.getElementById("drawer");
+    const scrim = document.getElementById("scrim");
+
+    function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        scrim.classList.toggle("open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+        toggle.classList.toggle("active", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        drawer.setAttribute("aria-hidden", String(!open));
+    }
+
+    toggle.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+    scrim.addEventListener("click", () => setDrawer(false));
+    drawer.addEventListener("click", (e) => {
+        const categoryButton = e.target.closest(".drawer-category-toggle");
+        if (categoryButton) {
+            const list = document.getElementById("drawer-category-list");
+            const open = !list.classList.contains("open");
+            list.classList.toggle("open", open);
+            categoryButton.setAttribute("aria-expanded", String(open));
+            const icon = categoryButton.querySelector(".material-symbols-outlined:last-child");
+            if (icon) icon.textContent = open ? "expand_less" : "expand_more";
+            return;
+        }
+        if (e.target.closest("a")) setDrawer(false);
+    });
+    const categoryDropdown = document.querySelector(".dropdown");
+    const categoryButton = document.querySelector(".nav-category-toggle");
+    categoryButton.addEventListener("click", () => {
+        const open = !categoryDropdown.classList.contains("open");
+        categoryDropdown.classList.toggle("open", open);
+        categoryButton.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+        if (!categoryDropdown.contains(e.target)) {
+            categoryDropdown.classList.remove("open");
+            categoryButton.setAttribute("aria-expanded", "false");
+        }
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            setDrawer(false);
+            const modal = document.getElementById("book-modal");
+            if (modal && !modal.hidden) modal.hidden = true;
+        }
+    });
+
+    updateAuthLinks();
+    updateCartCount();
+    ensureAdmin();
+}
+
+renderChrome();
+
+
+// ---------- VIEWS AND ROUTER ----------
+// Pages are switched with the URL hash, so clicking a card never reloads the page:
+//   #/                 home (a row for every topic)
+//   #/category/Name    one topic
+//   #/search/text      search results
+//   #/book/ISBN        book details
+const hero = document.getElementById("hero");
+const homeView = document.getElementById("home-view");
+const bookView = document.getElementById("book-view");
+const rowsEl = document.getElementById("rows");
+const select = document.getElementById("category-filter");
+const heading = document.getElementById("section-title");
+const searchInput = document.getElementById("search");
+const bookMount = document.getElementById("book");
+const pageView = document.getElementById("page-view");
+
+let observer = null;
+
+// ---------- NAVIGATION ----------
+// Pages are switched by JavaScript, not by the browser following links. That keeps every click working
+// even inside previews and embedded viewers, where "#/..." links would otherwise try to load another page.
+let currentHash = location.hash || "#/";
+const backStack = [];
+
+function setHash(hash) {
+    currentHash = hash;
+    try { if (location.hash !== hash) location.hash = hash; } catch (e) { /* some previews block URL changes */ }
+}
+
+function go(hash) {
+    if (hash === currentHash) { route(); return; }
+    backStack.push(currentHash);
+    setHash(hash);
+    route();
+}
+
+function goBack() {
+    if (backStack.length) {
+        setHash(backStack.pop());
+        route();
+    } else {
+        go("#/");
+    }
+}
+
+document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    e.preventDefault();
+    if (href.startsWith("#/")) go(href);
+});
+
+// Browser Back / Forward buttons in a normal tab
+window.addEventListener("hashchange", () => {
+    const h = location.hash || "#/";
+    if (h !== currentHash) {
+        currentHash = h;
+        route();
+    }
+});
+
+TOPICS.forEach((t) => select.add(new Option(t.name, t.name)));
+
+select.addEventListener("change", () => {
+    go(select.value === "all" ? "#/" : "#/category/" + encodeURIComponent(select.value));
+});
+
+// Narrow the visible catalog immediately as the user types. The URL is updated
+// without adding a browser-history entry for every keystroke.
+searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim();
+    const next = q ? "#/search/" + encodeURIComponent(q) : "#/";
+    setHash(next);
+    route();
+});
+
+document.getElementById("back").addEventListener("click", (e) => {
+    e.preventDefault();
+    goBack();
+});
+
+// Fill one scroller (or grid) with books, with loading and error states
+async function load(el, q, max) {
+    el.innerHTML = skeletonCards(8);
+    try {
+        const books = await fetchBooks(q, { max });
+        el.innerHTML = books.length
+            ? books.map(cardHTML).join("")
+            : '<p class="state">No books found.</p>';
+    } catch (err) {
+        el.innerHTML = '<div class="state">Could not load books. <button class="btn btn-small" type="button">Retry</button></div>';
+        el.querySelector("button").addEventListener("click", () => load(el, q, max));
+    }
+}
+
+function gridSection(q) {
+    const s = document.createElement("section");
+    s.className = "row";
+    s.innerHTML = '<div class="scroller grid"></div>';
+    rowsEl.appendChild(s);
+    load(s.querySelector(".scroller"), q, 30);
+}
+
+function showHome(mode, arg) {
+    hero.hidden = false;
+    homeView.hidden = false;
+    bookView.hidden = true;
+    pageView.hidden = true;
+    document.title = "Legacy | Books";
+
+    if (observer) observer.disconnect();
+    rowsEl.innerHTML = "";
+
+    const topic = mode === "category" ? TOPICS.find((t) => t.name === arg) : null;
+    searchInput.value = mode === "search" ? arg : "";
+    select.value = topic ? topic.name : "all";
+
+    if (mode === "search") {
+        heading.textContent = `Results for \u201C${arg}\u201D`;
+        gridSection(arg);
+    } else if (topic) {
+        heading.textContent = topic.name;
+        gridSection(topic.name);
+    } else {
+        heading.textContent = "Our Books";
+
+        // One row per topic
+        observer = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+                if (!en.isIntersecting) return;
+                observer.unobserve(en.target);
+                load(en.target.querySelector(".scroller"), en.target.dataset.q, 12);
+            });
+        }, { rootMargin: "300px" });
+
+        TOPICS.forEach((t) => {
+            const s = document.createElement("section");
+            s.className = "row";
+            s.dataset.q = t.q;
+            s.innerHTML = `
+                <div class="row-head">
+                    <h2>${escapeHTML(t.name)}</h2>
+                    <a href="#/category/${encodeURIComponent(t.name)}">All ${CHEVRON}</a>
+                </div>
+                <div class="scroller">${skeletonCards(8)}</div>`;
+            rowsEl.appendChild(s);
+            observer.observe(s);
+        });
+    }
+}
+
+// ---------- BOOK DETAILS VIEW ----------
+function showBook(id) {
+    hero.hidden = true;
+    homeView.hidden = true;
+    bookView.hidden = false;
+    pageView.hidden = true;
+
+    bookMount.innerHTML = `
+        <div class="detail">
+            <div class="detail-cover"><div class="skeleton"><div class="cover" style="height:100%;aspect-ratio:auto"></div></div></div>
+            <div class="detail-info"><p class="state">Loading book\u2026</p></div>
+        </div>`;
+
+    fetchBook(id).then(render).catch(() => {
+        bookMount.innerHTML = '<div class="state">Could not find this book. <a class="btn btn-small btn-outline" href="#/">Home</a></div>';
+    });
+}
+
+function render(b) {
+    document.title = `${b.title} | Legacy`;
+     const facts = [
+        ["Author", b.authors.join(", ")],
+        ["First published", b.year],
+        ["Topic", b.topic],
+        ["Language", b.language && b.language.toUpperCase()],
+        ["ISBN", b.isbn]
+    ].filter((f) => f[1]);
+     const related = LIBRARY.filter((x) => x.topic === b.topic && x.id !== b.id).slice(0, 8);
+     bookMount.innerHTML = `
+        <article class="detail">
+            <div class="detail-cover">
+                ${b.cover ? `<img src="${escapeHTML(b.cover)}" alt="Cover of ${escapeHTML(b.title)}">` : `<span class="ph">${escapeHTML(b.title)}</span>`}
+            </div>
+             <div class="detail-info">
+                <h1>${escapeHTML(b.title)}</h1>
+                ${b.authors.length ? `<p class="by">by ${b.authors.map((a) => `<a class="author-link" href="#/search/${encodeURIComponent(a)}">${escapeHTML(a)}</a>`).join(", ")}</p>` : ""}
+                 <div class="chips">
+                    <a class="chip" href="#/category/${encodeURIComponent(b.topic)}">${escapeHTML(b.topic)}</a>
+                    ${b.year ? `<span class="chip chip-plain">${escapeHTML(b.year)}</span>` : ""}
+                </div>
+                 <div class="price-row">
+                    <p class="price">${escapeHTML(b.price)}</p>
+                    <span class="stock">In stock</span>
+                </div>
+                 <div class="buy">
+                    <div class="qty" role="group" aria-label="Quantity">
+                        <button type="button" id="dec" aria-label="Decrease quantity">&minus;</button>
+                        <span id="qty" aria-live="polite">1</span>
+                        <button type="button" id="inc" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button class="btn" type="button" id="add">Add to Cart</button>
+
+                </div>
+                <p class="total">Total: <strong id="total">${escapeHTML(b.price)}</strong></p>
+                 <section class="about">
+                    <h2>About this book</h2>
+                    <p>${b.description ? escapeHTML(b.description) : "No description is available for this book."}</p>
+                </section>
+                 <dl class="facts">${facts.map((f) =>
+                    `<div><dt>${f[0]}</dt><dd>${escapeHTML(f[1])}</dd></div>`).join("")}</dl>
+            </div>
+        </article>
+         ${related.length ? `
+        <section class="row related">
+            <div class="row-head">
+                <h2>More in ${escapeHTML(b.topic)}</h2>
+                <a href="#/category/${encodeURIComponent(b.topic)}">All ${CHEVRON}</a>
+            </div>
+            <div class="scroller">${related.map(cardHTML).join("")}</div>
+        </section>` : ""}`;
+     // Quantity, running total and Add to Cart
+    let qty = 1;
+    const qtyEl = document.getElementById("qty");
+    const totalEl = document.getElementById("total");
+    const add = document.getElementById("add");
+     function sync() {
+        qtyEl.textContent = qty;
+        totalEl.textContent = formatMoney(b.priceValue * qty);
+    }
+     document.getElementById("dec").addEventListener("click", () => { qty = Math.max(1, qty - 1); sync(); });
+    document.getElementById("inc").addEventListener("click", () => { qty = Math.min(10, qty + 1); sync(); });
+     add.addEventListener("click", () => {
+        addToCart(b, qty);
+        add.textContent = "Added \u2713";
+        setTimeout(() => { add.textContent = "Add to Cart"; }, 1600);
+    });
+     window.scrollTo(0, 0);
+}
+
+// ---------- PAGES: cart, checkout, account, admin, info ----------
+const forms = {};
+const actions = {};
+const ORDER_KEY = "legacy-orders";
+let flash = "";
+let pageNotice = "";
+let dashTab = "orders";
+let adminTab = "overview";
+let adminInventoryQuery = "";
+
+function setPage(title, html) {
+    document.title = title + " | Legacy";
+    pageView.innerHTML = '<div class="page">' + html + "</div>";
+}
+
+function noticeHTML(text, cls) {
+    return text ? `<p class="notice${cls ? " " + cls : ""}">${escapeHTML(text)}</p>` : "";
+}
+
+function showFormError(form, msg) {
+    const el = form.querySelector(".form-error") || form.parentElement.querySelector(".form-error");
+    if (el) {
+        el.textContent = msg;
+        el.hidden = false;
+    }
+}
+
+function miniCover(b) {
+    return `<div class="cover${b.cover ? "" : " no-img"}">${b.cover ? `<img src="${escapeHTML(b.cover)}" alt="">` : ""}<span class="cover-title">${escapeHTML(b.title)}</span></div>`;
+}
+
+function field(label, name, type, extra) {
+    return `<div class="form-group"><label for="f-${name}">${label}</label><input id="f-${name}" name="${name}" type="${type}" ${extra || ""}></div>`;
+}
+
+function passwordField(label, name, extra) {
+    return `<div class="form-group"><label for="f-${name}">${label}</label><div class="password-wrap"><input id="f-${name}" name="${name}" type="password" ${extra || ""}><button type="button" class="password-toggle" data-act="togglePassword" aria-label="Show password" title="Show password"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button></div></div>`;
+}
+
+// ----- CART -----
+function pageCart() {
+    const items = cartItems();
+    let html = '<h1 class="section-title">Shopping Cart</h1>';
+
+    if (!items.length) {
+        html += '<div class="empty-state"><h2>Your cart is empty.</h2><a href="#/" class="btn mt-20">Go Shopping</a></div>';
+        return setPage("Cart", html);
+    }
+
+    html += '<div class="cart-list">' + items.map(({ book: b, qty }) => {
+        const link = "#/book/" + encodeURIComponent(b.id);
+        return `
+        <div class="cart-row" data-id="${escapeHTML(b.id)}">
+            <a href="${link}" class="cart-cover">${miniCover(b)}</a>
+            <div class="cart-info">
+                <a class="cart-title" href="${link}">${escapeHTML(b.title)}</a>
+                <p class="muted">${escapeHTML(b.authors[0] || "")} &middot; ${escapeHTML(b.topic)}</p>
+                <p>${escapeHTML(b.price)}</p>
+            </div>
+            <div class="cart-actions">
+                <div class="qty" role="group" aria-label="Quantity">
+                    <button type="button" data-act="cartDec" aria-label="Decrease quantity">&minus;</button>
+                    <span>${qty}</span>
+                    <button type="button" data-act="cartInc" aria-label="Increase quantity">+</button>
+                </div>
+                <strong class="cart-sub">${formatMoney(b.priceValue * qty)}</strong>
+                <button type="button" class="link-btn" data-act="cartRemove" aria-label="Remove ${escapeHTML(b.title)} from cart">Remove</button>
+            </div>
+        </div>`;
+    }).join("") + "</div>";
+
+    const total = formatMoney(cartTotal(items));
+    html += `
+        <div class="summary">
+            <div class="summary-row"><span>Subtotal</span><span>${total}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+            <div class="summary-row summary-total"><span>Total</span><span>${total}</span></div>
+            <a href="#/checkout" class="btn btn-full mt-20">Proceed to Checkout</a>
+        </div>`;
+    setPage("Cart", html);
+}
+
+function changeQty(id, delta) {
+    const cart = getCart();
+    const item = cart.find((i) => i.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, Math.min(10, (item.qty || 1) + delta));
+    saveCart(cart);
+    pageCart();
+}
+
+actions.togglePassword = (t) => {
+    const input = t.parentElement && t.parentElement.querySelector("input");
+    const icon = t.querySelector(".material-symbols-outlined");
+    if (!input) return;
+    const visible = input.type === "text";
+    input.type = visible ? "password" : "text";
+    t.setAttribute("aria-label", visible ? "Show password" : "Hide password");
+    t.setAttribute("title", visible ? "Show password" : "Hide password");
+    if (icon) icon.textContent = visible ? "visibility" : "visibility_off";
+};
+
+actions.cartDec = (t, id) => changeQty(id, -1);
+actions.cartInc = (t, id) => changeQty(id, 1);
+actions.cartRemove = (t, id) => {
+    saveCart(getCart().filter((i) => i.id !== id));
+    pageCart();
+};
+
+// ----- CHECKOUT -----
+function pageCheckout() {
+    const items = cartItems();
+    if (!items.length) return go("#/");
+    const user = currentUser();
+
+    const lines = items.map(({ book: b, qty }) =>
+        `<div class="order-summary-item"><span>${escapeHTML(b.title)} &times; ${qty}</span><span>${formatMoney(b.priceValue * qty)}</span></div>`).join("");
+
+    setPage("Checkout", `
+        <h1 class="section-title">Checkout</h1>
+        <p class="mb-20"><a class="btn btn-outline" href="#/cart"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Back to Cart</a></p>
+        <div class="checkout-grid">
+            <form data-form="checkout">
+                <p class="notice">Demo checkout: no payment is taken. Continue without entering payment details.</p>
+                <div class="panel">
+                    <h3>Shipping Information</h3>
+                    ${field("Full Name", "name", "text", `required autocomplete="name" value="${escapeHTML(user ? user.name : "")}"`)}
+                    ${field("Email Address", "email", "email", `required autocomplete="email" value="${escapeHTML(user ? user.email : "")}"`)}
+                    <div class="form-group"><label for="f-address">Shipping Address</label><textarea id="f-address" name="address" rows="3" required></textarea></div>
+                    <div class="form-row">
+                        ${field("City", "city", "text", "required")}
+                        ${field("Postal Code", "zip", "text", "required")}
+                    </div>
+                </div>
+                <div class="panel">
+                    <h3>Mobile Money Payment</h3>
+                    <p class="notice">Demo payment flow: select your mobile-money provider. No real charge is made in this prototype.</p>
+                    <div class="form-group"><label for="f-payment-method">Mobile-money provider</label><select id="f-payment-method" name="paymentMethod" required>
+                        <option value="MTN Mobile Money">MTN Mobile Money</option>
+                        <option value="Airtel Money">Airtel Money</option>
+                        <option value="Zamtel Money">Zamtel Money</option>
+                    </select></div>
+                    ${field("Mobile-money phone number", "paymentPhone", "tel", 'required inputmode="tel" placeholder="e.g. 097 123 4567" autocomplete="tel"')}
+                    <p class="muted small">After confirmation, your order will appear in the Admin sales report in Kwacha.</p>
+                </div>
+                <button type="submit" class="btn btn-full">Confirm Mobile Money Order</button>
+            </form>
+
+            <aside>
+                <div class="panel">
+                    <h3>Order Summary</h3>
+                    ${lines}
+                    <div class="order-summary-item summary-total"><span>Total</span><span>${formatMoney(cartTotal(items))}</span></div>
+                </div>
+            </aside>
+        </div>`);
+}
+
+// Only the shipping details are saved. The card fields are never read or stored.
+forms.checkout = (e, f) => {
+    e.preventDefault();
+    const items = cartItems();
+    if (!items.length) return go("#/");
+    const fd = new FormData(f);
+    const order = {
+        id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+        createdAt: new Date().toISOString(),
+        date: new Date().toLocaleDateString(),
+        items: items.map((i) => ({ id: i.book.id, title: i.book.title, price: i.book.priceValue, qty: i.qty })),
+        total: cartTotal(items),
+        status: "Processing",
+        customer: String(fd.get("name")).trim(),
+        email: String(fd.get("email")).trim().toLowerCase(),
+        address: [fd.get("address"), fd.get("city"), fd.get("zip")].map((s) => String(s).trim()).join(", "),
+        paymentMethod: String(fd.get("paymentMethod") || "").trim(),
+        paymentPhone: String(fd.get("paymentPhone") || "").trim(),
+        paymentStatus: "Demo payment confirmed"
+    };
+    const orders = store.get(ORDER_KEY, []);
+    orders.push(order);
+    store.set(ORDER_KEY, orders);
+    store.remove("legacy-cart");
+    updateCartCount();
+    go("#/order-success/" + order.id);
+};
+
+function pageOrderSuccess(id) {
+    const user = currentUser();
+    setPage("Order confirmed", `
+        <div class="text-center success">
+            <div class="success-mark">&#10003;</div>
+            <h1>Order Confirmed!</h1>
+            <p class="lead">Thank you for your purchase. Your order <strong>${escapeHTML(id || "")}</strong> has been received and is being processed.</p>
+            <p class="muted">You can follow its status in your order history.</p>
+            <div class="mt-20 btn-row">
+                <a href="#/" class="btn">Continue Shopping</a>
+                <a href="${user ? "#/dashboard" : "#/login"}" class="btn btn-outline">View Order History</a>
+            </div>
+        </div>`);
+}
+
+// ----- LOGIN / REGISTER / FORGOT PASSWORD -----
+function authShell(title, body) {
+    return `<div class="auth-overlay" role="presentation">
+        <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <a class="auth-close" href="#/" aria-label="Close">&times;</a>
+            ${body.replace("<h2", "<h2 id=\"auth-title\"")}
+        </section>
+    </div>`;
+}
+
+function pageLogin() {
+    const msg = flash;
+    flash = "";
+    setPage("Login", authShell("Login", `
+        <div class="form-container">
+            <h2 class="text-center mb-20">Welcome Back</h2>
+            ${noticeHTML(msg)}
+            <p class="notice error form-error" hidden></p>
+            <form data-form="login">
+                ${field("Email Address", "email", "email", 'required autocomplete="email"')}
+                ${passwordField("Password", "password", 'required autocomplete="current-password"')}
+                <div class="text-center mb-20"><a class="link" href="#/forgot-password">Forgot Password?</a></div>
+                <button type="submit" class="btn btn-full">Login</button>
+            </form>
+            <p class="notice small mt-20">Test user: reader@legacy.com / reader123<br>Admin: admin@legacy.com / admin123</p>
+            <p class="text-center mt-20">Don&rsquo;t have an account? <a class="link" href="#/register">Register here</a></p>
+        </div>`));
+}
+
+forms.login = async (e, f) => {
+    e.preventDefault();
+    await ensureAdmin();
+    const email = f.elements.email.value.trim().toLowerCase();
+    const hash = await hashPassword(email, f.elements.password.value);
+    const user = store.get(USERS_KEY, []).find((u) => u.email === email && u.passHash === hash);
+    if (!user) return showFormError(f, "Invalid email or password.");
+    store.set(SESSION_KEY, { name: user.name, email: user.email, isAdmin: !!user.isAdmin });
+    updateAuthLinks();
+    go("#/");
+};
+
+function pageRegister() {
+    setPage("Register", authShell("Register", `
+        <div class="form-container">
+            <h2 class="text-center mb-20">Create Account</h2>
+            <p class="notice error form-error" hidden></p>
+            <form data-form="register">
+                ${field("Full Name", "name", "text", 'required autocomplete="name"')}
+                ${field("Email Address", "email", "email", 'required autocomplete="email"')}
+                ${passwordField("Password (at least 6 characters)", "password", 'required minlength="6" autocomplete="new-password"')}
+                <button type="submit" class="btn btn-full">Register</button>
+            </form>
+            <p class="text-center mt-20">Already have an account? <a class="link" href="#/login">Login here</a></p>
+        </div>`));
+}
+
+forms.register = async (e, f) => {
+    e.preventDefault();
+    const name = f.elements.name.value.trim();
+    const email = f.elements.email.value.trim().toLowerCase();
+    const password = f.elements.password.value;
+    if (password.length < 6) return showFormError(f, "Password must be at least 6 characters.");
+    await ensureAdmin();
+    const users = store.get(USERS_KEY, []);
+    if (users.some((u) => u.email === email)) return showFormError(f, "That email is already registered.");
+    users.push({ name, email, passHash: await hashPassword(email, password), isAdmin: false });
+    store.set(USERS_KEY, users);
+    flash = "Registration successful! Please log in.";
+    go("#/login");
+};
+
+function pageForgot(from) {
+    const fromProfile = from === "profile";
+    setPage("Forgot password", authShell("Forgot password", `
+        <div class="form-container">
+            <h2 class="text-center mb-20">Reset Password</h2>
+            <p class="mb-20 text-center">Enter your email and we&rsquo;ll send a one-time password.</p>
+            <p class="notice error form-error" hidden></p>
+            <form data-form="forgot">
+                ${field("Email Address", "email", "email", "required autocomplete=\"email\"")}
+                <button type="submit" class="btn btn-full">Send OTP</button>
+            </form>
+            <p class="text-center mt-20"><a class="link" href="${fromProfile ? "#/profile" : "#/login"}">${fromProfile ? "Back" : "Back to Login"}</a></p>
+        </div>`));
+}
+
+function pageForgotOtp(email, otp, from) {
+    setPage("Verify OTP", authShell("Verify OTP", `
+        <div class="form-container">
+            <h2 class="text-center mb-20">Check your email</h2>
+            <p class="mb-20 text-center">We sent a six-digit OTP to <strong>${escapeHTML(email)}</strong>.</p>
+            <p class="notice">Demo mode: your OTP is <strong>${otp}</strong>. A production version should send this through a server email provider.</p>
+            <p class="notice error form-error" hidden></p>
+            <form data-form="verifyOtp">
+                ${field("One-time password", "otp", "text", 'required inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}
+                <button type="submit" class="btn btn-full">Verify OTP</button>
+            </form>
+            <p class="text-center mt-20"><a class="link" href="#/forgot-password${from === "profile" ? "/profile" : ""}">Send another OTP</a></p>
+        </div>`));
+}
+
+forms.forgot = (e, f) => {
+    e.preventDefault();
+    const email = f.elements.email.value.trim().toLowerCase();
+    const user = store.get(USERS_KEY, []).find((u) => u.email === email);
+    if (!user) return showFormError(f, "no account with this email exists");
+    const otp = String(Math.floor(100000 + Math.random() * 900000));
+    const from = currentHash.endsWith("/profile") ? "profile" : "";
+    store.set("legacy-otp", { email, otp, from, expires: Date.now() + 10 * 60 * 1000 });
+    pageForgotOtp(email, otp, from);
+};
+
+forms.verifyOtp = (e, f) => {
+    e.preventDefault();
+    const saved = store.get("legacy-otp", null);
+    if (!saved || saved.expires < Date.now() || saved.otp !== f.elements.otp.value.trim()) return showFormError(f, "That OTP is invalid or expired.");
+    setPage("Set new password", authShell("Set new password", `
+        <div class="form-container">
+            <h2 class="text-center mb-20">Choose a new password</h2>
+            <p class="notice error form-error" hidden></p>
+            <form data-form="resetPassword">
+                ${passwordField("New password (at least 6 characters)", "password", 'required minlength="6" autocomplete="new-password"')}
+                <button type="submit" class="btn btn-full">Update Password</button>
+            </form>
+        </div>`));
+};
+
+forms.resetPassword = async (e, f) => {
+    e.preventDefault();
+    const saved = store.get("legacy-otp", null);
+    const password = f.elements.password.value;
+    if (!saved || saved.expires < Date.now()) return showFormError(f, "Your OTP has expired. Start again.");
+    if (password.length < 6) return showFormError(f, "Password must be at least 6 characters.");
+    const users = store.get(USERS_KEY, []);
+    const user = users.find((u) => u.email === saved.email);
+    if (!user) return showFormError(f, "Account not found.");
+    user.passHash = await hashPassword(saved.email, password);
+    store.set(USERS_KEY, users);
+    store.remove("legacy-otp");
+    flash = "Password updated. Please log in.";
+    go("#/login");
+};
+
+// ----- USER DASHBOARD -----
+function userOrders(user) {
+    return store.get(ORDER_KEY, []).filter((o) => o.email === user.email).reverse();
+}
+
+function addressKey(user) {
+    return "legacy-addresses:" + user.email;
+}
+
+function dashContent(user) {
+    if (dashTab === "orders") {
+        const orders = userOrders(user);
+        if (!orders.length) return '<h2 class="mb-20">Order History</h2><p>No orders found.</p><a href="#/" class="btn mt-20">Start Shopping</a>';
+        return '<h2 class="mb-20">Order History</h2>' + orders.map((o) => `
+            <div class="order-card">
+                <div class="order-header">
+                    <div><strong>Order ${escapeHTML(o.id)}</strong><br><span class="muted small">Placed on ${escapeHTML(o.date)}</span></div>
+                    <span class="status-badge">${escapeHTML(o.status)}</span>
+                </div>
+                <ul class="order-lines">${o.items.map((i) => `<li>${escapeHTML(i.title)} &times; ${i.qty}</li>`).join("")}</ul>
+                <div class="order-foot"><span>${o.items.reduce((n, i) => n + i.qty, 0)} items</span><strong class="accent">${formatMoney(o.total)}</strong></div>
+            </div>`).join("");
+    }
+
+    if (dashTab === "addresses") {
+        const list = store.get(addressKey(user), []);
+        return `
+            <h2 class="mb-20">Saved Addresses</h2>
+            ${list.length ? list.map((a) => `
+                <div class="order-card" data-id="${escapeHTML(a.id)}">
+                    <p><strong>${escapeHTML(a.label)}</strong></p>
+                    <p>${escapeHTML(a.address)}, ${escapeHTML(a.city)} ${escapeHTML(a.zip)}</p>
+                    <button type="button" class="link-btn mt-20" data-act="deleteAddress">Delete</button>
+                </div>`).join("") : "<p>No saved addresses yet.</p>"}
+            <form class="panel mt-20" data-form="address">
+                <h3>Add New Address</h3>
+                ${field("Label (e.g. Home)", "label", "text", "required")}
+                ${field("Address", "address", "text", "required")}
+                <div class="form-row">${field("City", "city", "text", "required")}${field("Postal Code", "zip", "text", "required")}</div>
+                <button type="submit" class="btn">+ Add Address</button>
+            </form>`;
+    }
+
+    return `
+        <h2 class="mb-20">Profile Details</h2>
+        <p class="muted mb-20">Manage your personal information and account preferences.</p>
+        <div class="profile-grid">
+            <form class="panel" data-form="profile">
+                <h3>Personal details</h3>
+                ${noticeHTML(pageNotice)}
+                ${field("Full Name", "name", "text", `required value="${escapeHTML(user.name)}" autocomplete="name"`)}
+                ${field("Email Address", "email", "email", `value="${escapeHTML(user.email)}" disabled autocomplete="email"`)}
+                <button type="submit" class="btn">Save Changes</button>
+            </form>
+            <section class="panel account-panel" aria-labelledby="account-section-title">
+                <h3 id="account-section-title">Account</h3>
+                <dl class="account-details">
+                    <div><dt>Account type</dt><dd>${user.isAdmin ? "Administrator" : "Reader"}</dd></div>
+                    <div><dt>Signed in as</dt><dd>${escapeHTML(user.email)}</dd></div>
+                    <div><dt>Password</dt><dd><a class="link" href="#/forgot-password/profile">Reset password</a></dd></div>
+                </dl>
+                <a class="btn btn-outline btn-full mb-20" href="#/dashboard">View Order History</a>
+                <a class="btn btn-outline btn-full" href="#" data-logout>Log out</a>
+            </section>
+        </div>`;
+}
+
+function pageProfile() {
+    const user = currentUser();
+    if (!user) return go("#/login");
+    const msg = pageNotice;
+    pageNotice = "";
+    setPage("Profile", `
+        <h1 class="section-title">Profile</h1>
+        <p class="lead">Your profile details and account controls.</p>
+        <p class="mb-20"><a class="btn btn-outline" href="#/">&larr; Home</a></p>
+        <div class="profile-grid">
+            <form class="panel" data-form="profile">
+                <h2 class="mb-20">Personal details</h2>
+                ${noticeHTML(msg)}
+                ${field("Full Name", "name", "text", `required value="${escapeHTML(user.name)}" autocomplete="name"`)}
+                ${field("Email Address", "email", "email", `value="${escapeHTML(user.email)}" disabled autocomplete="email"`)}
+                <button type="submit" class="btn">Save Changes</button>
+            </form>
+            <section class="panel account-panel" aria-labelledby="account-section-title">
+                <h2 class="mb-20" id="account-section-title">Account</h2>
+                <dl class="account-details">
+                    <div><dt>Account type</dt><dd>${user.isAdmin ? "Administrator" : "Reader"}</dd></div>
+                    <div><dt>Signed in as</dt><dd>${escapeHTML(user.email)}</dd></div>
+                    <div><dt>Password</dt><dd><a class="link" href="#/forgot-password/profile">Reset password</a></dd></div>
+                </dl>
+                <a class="btn btn-outline btn-full mb-20" href="#/dashboard">View Order History</a>
+                <a class="btn btn-outline btn-full" href="#" data-logout>Log out</a>
+            </section>
+        </div>`);
+}
+
+function pageDashboard() {
+    const user = currentUser();
+    if (!user) return go("#/login");
+    const tabs = [["orders", "Order History"], ["addresses", "Saved Addresses"], ["profile", "Profile Details"]];
+    setPage("Home", `
+        <h1 class="section-title">Home</h1>
+        <div class="dash-grid">
+            <aside class="sidebar">${tabs.map((t) =>
+                `<button type="button" class="side-link${t[0] === dashTab ? " active" : ""}" data-act="dashTab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</aside>
+            <section>${dashContent(user)}</section>
+        </div>`);
+}
+
+actions.dashTab = (t) => {
+    if (t.dataset.tab === "profile") return go("#/profile");
+    dashTab = t.dataset.tab;
+    pageDashboard();
+};
+
+actions.deleteAddress = (t, id) => {
+    const user = currentUser();
+    if (!user) return;
+    store.set(addressKey(user), store.get(addressKey(user), []).filter((a) => a.id !== id));
+    pageDashboard();
+};
+
+forms.address = (e, f) => {
+    e.preventDefault();
+    const user = currentUser();
+    if (!user) return go("#/login");
+    const v = (n) => f.elements[n].value.trim();
+    const list = store.get(addressKey(user), []);
+    list.push({ id: "a" + Date.now(), label: v("label"), address: v("address"), city: v("city"), zip: v("zip") });
+    store.set(addressKey(user), list);
+    pageDashboard();
+};
+
+forms.profile = (e, f) => {
+    e.preventDefault();
+    const user = currentUser();
+    if (!user) return go("#/login");
+    const name = f.elements.name.value.trim();
+    const users = store.get(USERS_KEY, []);
+    const me = users.find((u) => u.email === user.email);
+    if (me) me.name = name;
+    store.set(USERS_KEY, users);
+    store.set(SESSION_KEY, Object.assign({}, user, { name }));
+    pageNotice = "Profile updated.";
+    pageProfile();
+};
+
+// ----- ADMIN REPORTING -----
+function orderDate(order) {
+    const raw = order.createdAt || order.date;
+    const parsed = raw ? new Date(raw) : null;
+    return parsed && !Number.isNaN(parsed.getTime()) ? parsed : null;
+}
+
+function dateKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+
+function monthKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+}
+
+function reportOrders(orders) {
+    const now = new Date();
+    const today = dateKey(now);
+    const month = monthKey(now);
+    const daily = orders.filter((o) => { const d = orderDate(o); return d && dateKey(d) === today; });
+    const monthly = orders.filter((o) => { const d = orderDate(o); return d && monthKey(d) === month; });
+    const dailyRevenue = daily.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const monthlyRevenue = monthly.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const lastSeven = Array.from({ length: 7 }, (_, index) => {
+        const d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(now.getDate() - (6 - index));
+        const key = dateKey(d);
+        const matching = orders.filter((o) => { const od = orderDate(o); return od && dateKey(od) === key; });
+        return { label: d.toLocaleDateString(undefined, { month: "short", day: "numeric" }), revenue: matching.reduce((sum, o) => sum + Number(o.total || 0), 0), orders: matching.length };
+    });
+    const lastSixMonths = Array.from({ length: 6 }, (_, index) => {
+        const d = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
+        const key = monthKey(d);
+        const matching = orders.filter((o) => { const od = orderDate(o); return od && monthKey(od) === key; });
+        return { label: d.toLocaleDateString(undefined, { month: "short", year: "numeric" }), revenue: matching.reduce((sum, o) => sum + Number(o.total || 0), 0), orders: matching.length };
+    });
+    return { daily, monthly, dailyRevenue, monthlyRevenue, lastSeven, lastSixMonths };
+}
+
+// ----- ADMIN -----
+function adminContent() {
+    const orders = store.get(ORDER_KEY, []);
+
+    if (adminTab === "overview") {
+        const sales = orders.reduce((t, o) => t + Number(o.total || 0), 0);
+        const report = reportOrders(orders);
+        return `
+            <h2 class="mb-20">Store Overview</h2>
+            <div class="stats">
+                <div class="stat-card"><p>All-time Revenue</p><div class="stat-val">${formatMoney(sales)}</div></div>
+                <div class="stat-card"><p>Today&rsquo;s Revenue</p><div class="stat-val">${formatMoney(report.dailyRevenue)}</div><small class="muted">${report.daily.length} order${report.daily.length === 1 ? "" : "s"}</small></div>
+                <div class="stat-card"><p>This Month&rsquo;s Revenue</p><div class="stat-val">${formatMoney(report.monthlyRevenue)}</div><small class="muted">${report.monthly.length} order${report.monthly.length === 1 ? "" : "s"}</small></div>
+                <div class="stat-card"><p>Total Inventory</p><div class="stat-val">${LIBRARY.length}</div></div>
+            </div>
+            <div class="report-grid mt-20">
+                <div class="panel"><h3>Daily Revenue — Last 7 Days</h3><div class="report-list">${report.lastSeven.map((r) => `<div class="report-row"><span>${escapeHTML(r.label)} <small class="muted">(${r.orders} orders)</small></span><strong>${formatMoney(r.revenue)}</strong></div>`).join("")}</div></div>
+                <div class="panel"><h3>Monthly Revenue — Last 6 Months</h3><div class="report-list">${report.lastSixMonths.map((r) => `<div class="report-row"><span>${escapeHTML(r.label)} <small class="muted">(${r.orders} orders)</small></span><strong>${formatMoney(r.revenue)}</strong></div>`).join("")}</div></div>
+            </div>`;
+    }
+
+    if (adminTab === "inventory") {
+        return `
+            <div class="admin-head"><h2>Inventory Management</h2><button type="button" class="btn" data-act="openBookModal">+ Add Item</button></div>
+            <p class="muted mb-20">Manage books, Back to School products, Stationery, Office Furniture, and every other catalog category.</p>
+            <div class="admin-search form-group"><label for="admin-inventory-search">Search inventory</label><input id="admin-inventory-search" type="search" value="${escapeHTML(adminInventoryQuery)}" placeholder="Search by item, brand, category, SKU, or description" autocomplete="off"></div>
+            <div class="table-wrap"><table>
+                <thead><tr><th>Photo</th><th>Title</th><th>Author / Brand</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+                <tbody>${(() => {
+                    const q = adminInventoryQuery.toLowerCase().trim();
+                    const items = q ? LIBRARY.filter((b) => [b.title, b.authors[0], b.topic, b.isbn, b.description, b.price].join(" ").toLowerCase().includes(q)) : LIBRARY;
+                    return items.length ? items.map((b) => `
+                    <tr data-id="${escapeHTML(b.id)}">
+                        <td>${b.cover ? `<img class="admin-thumb" src="${escapeHTML(b.cover)}" alt="" loading="lazy">` : '<span class="muted">No photo</span>'}</td>
+                        <td>${escapeHTML(b.title)}</td><td>${escapeHTML(b.authors[0] || "")}</td><td>${escapeHTML(b.topic)}</td>
+                        <td>${escapeHTML(b.price)}</td>
+                        <td><div class="btn-row"><button type="button" class="link-btn" data-act="editBook">Edit</button><button type="button" class="link-btn" data-act="deleteBook">Delete</button></div></td>
+                    </tr>`).join("") : `<tr><td colspan="6" class="empty-state"><strong>No matching inventory items</strong><br><span class="muted">Try a different search term.</span></td></tr>`;
+                })()}</tbody>
+            </table></div>
+            <div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" hidden>
+                <form class="form-container" data-form="addbook">
+                    <input type="hidden" name="bookId" value="">
+                    <h3 class="mb-20" id="book-modal-title">Add New Item</h3>
+                    <p class="notice error form-error" hidden></p>
+                    ${field("Title / Item name", "title", "text", "required")}
+                    ${field("Author / Brand", "author", "text", "required")}
+                    <div class="form-group"><label for="f-topic">Category</label><select id="f-topic" name="topic">${TOPICS.map((t) => `<option>${escapeHTML(t.name)}</option>`).join("")}</select></div>
+                    <div class="form-row">
+                        ${field("Price (K)", "price", "number", 'required min="0.01" step="0.01"')}
+                        ${field("Year (optional)", "year", "number", 'min="0" max="2100"')}
+                    </div>
+                    ${field("ISBN / SKU (optional)", "isbn", "text", "")}
+                    ${field("Cover image URL (optional)", "cover", "url", "")}
+                    <div class="form-group"><label for="f-cover-file">Upload cover photo</label><input id="f-cover-file" name="coverFile" type="file" accept="image/*"><small class="muted">Upload a JPG, PNG, WebP, or GIF. The image is stored in this browser for the catalog card.</small></div>
+                    <div class="form-group"><label for="f-description">Description</label><textarea id="f-description" name="description" rows="3"></textarea></div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn">Save Item</button>
+                        <button type="button" class="btn btn-outline" data-act="closeBookModal">Cancel</button>
+                    </div>
+                </form>
+            </div>`;
+    }
+
+    return `
+        <h2 class="mb-20">Order Tracking</h2>
+        ${orders.length ? `<div class="table-wrap"><table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Total</th><th>Mobile Money</th><th>Status</th></tr></thead>
+            <tbody>${orders.slice().reverse().map((o) => `
+                <tr><td>${escapeHTML(o.id)}</td><td>${escapeHTML(o.customer)}</td><td>${escapeHTML(o.date)}</td><td>${formatMoney(o.total)}</td><td>${escapeHTML(o.paymentMethod || "—")}<br><small class="muted">${escapeHTML(o.paymentPhone || "")}</small></td><td>${escapeHTML(o.status)}</td></tr>`).join("")}</tbody>
+        </table></div>` : "<p>No orders yet.</p>"}`;
+}
+
+function pageAdmin() {
+    const user = currentUser();
+    if (!user || !user.isAdmin) return go("#/login");
+    const tabs = [["overview", "Overview"], ["inventory", "Inventory"], ["orders", "Orders"]];
+    setPage("Admin", `
+        <h1 class="section-title">Admin</h1>
+        <div class="dash-grid">
+            <aside class="sidebar">${tabs.map((t) =>
+                `<button type="button" class="side-link${t[0] === adminTab ? " active" : ""}" data-act="adminTab" data-tab="${t[0]}">${t[1]}</button>`).join("")}</aside>
+            <section>${adminContent()}</section>
+        </div>`);
+}
+
+actions.adminTab = (t) => { adminTab = t.dataset.tab; pageAdmin(); };
+actions.openBookModal = () => {
+    const modal = document.getElementById("book-modal");
+    const form = modal && modal.querySelector("form");
+    if (!form) return;
+    form.reset();
+    form.elements.bookId.value = "";
+    modal.querySelector("#book-modal-title").textContent = "Add New Item";
+    modal.hidden = false;
+};
+actions.closeBookModal = () => { document.getElementById("book-modal").hidden = true; };
+
+actions.editBook = (t, id) => {
+    const book = LIBRARY.find((b) => b.id === id);
+    const modal = document.getElementById("book-modal");
+    const form = modal && modal.querySelector("form");
+    if (!book || !form) return;
+    form.elements.bookId.value = book.id;
+    form.elements.title.value = book.title || "";
+    form.elements.author.value = book.authors[0] || "";
+    form.elements.topic.value = book.topic || TOPICS[0].name;
+    form.elements.price.value = book.priceValue || "";
+    form.elements.year.value = book.year || "";
+    form.elements.isbn.value = book.isbn || "";
+    form.elements.cover.value = book.cover && !book.cover.startsWith("data:") ? book.cover : "";
+    form.elements.description.value = book.description || "";
+    form.elements.coverFile.value = "";
+    modal.querySelector("#book-modal-title").textContent = "Edit Item";
+    modal.hidden = false;
+};
+
+actions.deleteBook = (t, id) => {
+    const book = LIBRARY.find((b) => b.id === id);
+    if (!book || !confirm(`Delete \u201C${book.title}\u201D?`)) return;
+    LIBRARY = LIBRARY.filter((b) => b.id !== id);
+    saveLibrary();
+    updateCartCount();
+    pageAdmin();
+};
+
+function readImageFile(file) {
+    return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read the image file."));
+        reader.readAsDataURL(file);
+    });
+}
+
+forms.addbook = async (e, f) => {
+    e.preventDefault();
+    const v = (n) => f.elements[n].value.trim();
+    const price = parseFloat(v("price"));
+    if (!(price > 0)) return showFormError(f, "Enter a price above 0.");
+    let uploadedCover = "";
+    try { uploadedCover = await readImageFile(f.elements.coverFile.files[0]); }
+    catch (err) { return showFormError(f, err.message); }
+    const editingId = v("bookId");
+    const existing = editingId ? LIBRARY.find((b) => b.id === editingId) : null;
+    const book = makeBook({
+        id: editingId || undefined,
+        title: v("title"), author: v("author"), topic: v("topic"), price,
+        year: v("year"), isbn: v("isbn"),
+        cover: uploadedCover || v("cover") || (existing && existing.cover) || "",
+        description: v("description")
+    });
+    book.id = editingId || book.id;
+    if (!editingId && LIBRARY.some((b) => b.id === book.id)) return showFormError(f, "An item with that ISBN or SKU already exists.");
+    if (editingId) {
+        const index = LIBRARY.findIndex((b) => b.id === editingId);
+        if (index >= 0) LIBRARY[index] = book;
+    } else {
+        LIBRARY.push(book);
+    }
+    saveLibrary();
+    updateCartCount();
+    pageAdmin();
+};
+
+// ----- INFO PAGES -----
+function pageAbout() {
+    setPage("About us", `
+        <div class="page-narrow">
+            <h1 class="section-title">About Legacy</h1>
+            <p class="mb-20">Founded in 2026, Legacy was built for readers who love a good book and a simple way to find one. We sort our shelves by what books are about, so you can browse by topic instead of digging through endless lists.</p>
+            <p class="mb-20">From classic fiction to science, history, business and self-help, our collection is chosen with care. Whether you are after your next page-turner or a book to learn something new, Legacy is the place to start.</p>
+        </div>`);
+}
+
+function pageContact() {
+    setPage("Contact us", `
+        <div class="form-container">
+            <h1 class="section-title">Get in Touch</h1>
+            <p class="mb-20">Have a question? We&rsquo;re here to help.</p>
+            <p class="notice form-done" hidden>Message sent! We will get back to you soon.</p>
+            <form data-form="contact">
+                ${field("Name", "name", "text", "required")}
+                ${field("Email", "email", "email", "required")}
+                ${field("Subject", "subject", "text", "required")}
+                <div class="form-group"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+                <button type="submit" class="btn btn-full">Send Message</button>
+            </form>
+        </div>`);
+}
+
+forms.contact = (e, f) => {
+    e.preventDefault();
+    f.reset();
+    pageView.querySelector(".form-done").hidden = false;
+};
+
+function pageFaq() {
+    const faqs = [
+        ["How long does shipping take?", "Domestic shipping typically takes 3-5 business days. International shipping can take 7-14 business days."],
+        ["What is your return policy?", "We offer a 30-day return policy for all unused items in their original packaging."],
+        ["Do you offer international shipping?", "Yes, we ship to over 50 countries worldwide. Shipping costs will be calculated at checkout."],
+        ["How can I track my order?", "Once your order ships, you will receive an email with a tracking number and a link to track your package."]
+    ];
+    setPage("FAQ", `
+        <div class="page-narrow">
+            <h1 class="section-title">Frequently Asked Questions</h1>
+            ${faqs.map((f) => `<div class="faq-item"><div class="faq-question">${f[0]}</div><p>${f[1]}</p></div>`).join("")}
+        </div>`);
+}
+
+function pageLegal(section) {
+    setPage("Legal", `
+        <div class="page-narrow legal">
+            <section id="privacy">
+                <h1 class="section-title">Privacy Policy</h1>
+                <p>Your privacy is important to us. It is Legacy&rsquo;s policy to respect your privacy regarding any information we may collect from you across our website.</p>
+                <p>We only ask for personal information when we truly need it to provide a service to you. We collect it by fair and lawful means, with your knowledge and consent.</p>
+            </section>
+            <hr>
+            <section id="terms">
+                <h2 class="section-title">Terms of Service</h2>
+                <p>By accessing our website, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.</p>
+            </section>
+            <hr>
+            <section id="returns">
+                <h2 class="section-title">Returns Policy</h2>
+                <p>You have 30 calendar days to return an item from the date you received it. To be eligible for a return, your item must be unused and in the same condition that you received it.</p>
+            </section>
+        </div>`);
+    const target = section && document.getElementById(section);
+    if (target) target.scrollIntoView();
+}
+
+// ----- wiring: one click handler and one submit handler for all of these pages -----
+pageView.addEventListener("click", (e) => {
+    if (e.target.classList.contains("auth-overlay")) return go("#/");
+    if (e.target.id === "book-modal") return actions.closeBookModal();
+    const t = e.target.closest("[data-act]");
+    if (!t || !actions[t.dataset.act]) return;
+    const row = t.closest("[data-id]");
+    actions[t.dataset.act](t, row ? row.dataset.id : null, e);
+});
+
+document.addEventListener("input", (e) => {
+    if (e.target.id !== "admin-inventory-search") return;
+    adminInventoryQuery = e.target.value;
+    if (adminTab === "inventory" && currentUser() && currentUser().isAdmin) pageAdmin();
+});
+
+forms.search = (e, f) => {
+    const q = searchInput.value.trim();
+    go(q ? "#/search/" + encodeURIComponent(q) : "#/");
+};
+
+// Previews that sandbox the page block native form submission, so forms are run from the button click
+// and the Enter key instead. Browser validation (required, min, email...) still applies.
+function runForm(f) {
+    const handler = forms[f.dataset.form];
+    if (!handler || !f.reportValidity()) return;
+    handler({ preventDefault() {} }, f);
+}
+
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[type=submit]");
+    const f = btn && btn.form;
+    if (f && f.dataset.form) {
+        e.preventDefault();
+        runForm(f);
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    const f = t && t.tagName === "INPUT" && t.form;
+    if (e.key === "Enter" && f && f.dataset.form) {
+        e.preventDefault();
+        runForm(f);
+    }
+});
+
+const pages = {
+    cart: pageCart,
+    checkout: pageCheckout,
+    "order-success": pageOrderSuccess,
+    login: pageLogin,
+    register: pageRegister,
+    "forgot-password": pageForgot,
+    dashboard: pageDashboard,
+    profile: pageProfile,
+    admin: pageAdmin,
+    about: pageAbout,
+    contact: pageContact,
+    faq: pageFaq,
+    legal: pageLegal
+};
+
+function route() {
+    const raw = currentHash.replace(/^#\/?/, "");
+    const slash = raw.indexOf("/");
+    const name = slash < 0 ? raw : raw.slice(0, slash);
+    let arg = "";
+    try { arg = decodeURIComponent(slash < 0 ? "" : raw.slice(slash + 1)); } catch (e) { /* bad escape */ }
+
+    if (name === "book" && arg) {
+        showBook(arg);
+        window.scrollTo(0, 0);
+    } else if ((name === "category" || name === "search") && arg) {
+        showHome(name, arg);
+        window.scrollTo(0, 0);
+    } else if (pages[name]) {
+        const authOverlay = ["login", "register", "forgot-password"].includes(name);
+        if (authOverlay) {
+            showHome("all");
+            pageView.hidden = false;
+        } else {
+            hero.hidden = true;
+            homeView.hidden = true;
+            bookView.hidden = true;
+            pageView.hidden = false;
+        }
+        dashTab = "orders";
+        adminTab = "overview";
+        window.scrollTo(0, 0);
+        pages[name](arg);
+    } else {
+        showHome("all");
+        if (name === "categories") document.getElementById("categories").scrollIntoView();
+        else window.scrollTo(0, 0);
+    }
+}
+
+route();
+
+    </script>
+</body>
+</html>
